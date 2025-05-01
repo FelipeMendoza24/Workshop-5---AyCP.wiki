@@ -2,7 +2,7 @@
 Felipe Alejandro Mendoza N, Diego Andres Avila C
 
 ## Introducción:
-En este proyecto, diseñamos e implementamos un controlador de dos capas para la monitorización de la temperatura en tiempo real y la generación de alertas en un entorno doméstico inteligente. Una placa Arduino periférica muestrea la temperatura ambiente mediante un sensor TMP36/LM35 y comunica las lecturas a través de I2C a un microcontrolador ESP32 que actúa como maestro. El ESP32 evalúa la temperatura, enciende un LED cuando se supera el umbral de 30 °C y publica los datos y las alertas en un panel de ThingSpeak para la supervisión remota y el análisis histórico. En este Wiki se describen los componentes de hardware, la arquitectura del sistema, explicaciones detalladas del código y sugerencias para futuras mejoras.
+En este proyecto, diseñamos e implementamos un controlador de dos capas para la monitorización de la temperatura en tiempo real y la generación de alertas en un ThingSpeak. Una placa Arduino periférica muestrea la temperatura ambiente mediante un sensor LM35 y comunica las lecturas a través de I2C a un microcontrolador ESP32 que actúa como maestro. El ESP32 evalúa la temperatura, enciende un LED cuando se supera el umbral de 30 °C y publica los datos y las alertas en un panel de ThingSpeak para la supervisión remota y el análisis histórico. En este Wiki se describen los componentes de hardware, la arquitectura del sistema, explicaciones detalladas del código y sugerencias para futuras mejoras.
 
 ## Materiales y Componentes:
 ### Hardware:
@@ -63,7 +63,7 @@ void enviarTemperatura() {
   Wire.write(ptr, sizeof(temperatura));
 }
 ```
-
+En este código, el Arduino se configura como esclavo I2C en la dirección 0x08 mediante Wire.begin(), y se registra la función enviarTemperatura() como manejador de solicitudes del maestro. En el ciclo principal (loop), el Arduino espera pasivamente, respondiendo solo cuando el ESP32 solicita datos. La función enviarTemperatura() realiza una lectura analógica del sensor LM35 en el pin A0, valida que el valor esté dentro de un rango lógico para detectar desconexiones o lecturas erráticas, y convierte la lectura a voltaje y luego a temperatura en grados Celsius. Si la lectura es inválida, envía un código de error especial; de lo contrario, muestra el valor por serie para depuración y envía el valor de temperatura como un flotante de 4 bytes a través de I2C al maestro.
 ## Código del ESP32:
 ```cpp
 #include <WiFi.h> 
@@ -155,6 +155,7 @@ float leerTemperaturaDesdeArduino() {
   return temperatura;
 }
 ```
+En este código el ESP32 se configura como maestro I2C en los pines 21 (SDA) y 22 (SCL), y establece una conexión Wi-Fi con las credenciales proporcionadas. Tras inicializar la biblioteca ThingSpeak, el bucle principal llama a leerTemperaturaDesdeArduino() para solicitar y recibir un flotante de temperatura desde el Arduino esclavo. Luego, evalúa si la temperatura supera 30°C para encender o apagar un LED , y envía tanto la lectura de temperatura como un indicador de alerta al canal de ThingSpeak. La función leerTemperaturaDesdeArduino() maneja la señalización I2C, lectura de bytes y reconstrucción del valor float, asegurando una transferencia de datos confiable antes de la publicación.
 
 ## Conexiones:
 | **Componente**               | **Conexión**                  |
@@ -209,4 +210,4 @@ Con un cautin, al acercarcelo al sensor de temperatura, se evidencia el cambio d
 
 
 ## Conclusiones
-Este prototipo demuestra con éxito un sistema de control IoT por capas en el que un esclavo Arduino muestrea y valida los datos de temperatura de forma fiable, y un maestro ESP32 procesa las lecturas para activar una alerta LED local y publicar los datos en un panel ThingSpeak para realizar análisis históricos y en tiempo real. Para mejoras rápidas, implemente una simple suma de comprobación en la comunicación I2C para detectar errores de transmisión, integre notificaciones por SMS o correo electrónico a través de IFTTT para alertas inmediatas y optimice el consumo de energía añadiendo modos de suspensión en el Arduino y ciclos de suspensión profunda en el ESP32.
+Este prototipo demuestra con éxito un sistema de control IoT por capas en el que un esclavo Arduino muestrea y valida los datos de temperatura de forma fiable, y un maestro ESP32 procesa las lecturas para activar una alerta LED local y publicar los datos en un panel ThingSpeak para realizar análisis históricos y en tiempo real. Para mejoras rápidas, se puede implementar una simple suma de comprobación en la comunicación I2C para detectar errores de transmisión, integre notificaciones por SMS o correo electrónico a través de IFTTT para alertas inmediatas y optimice el consumo de energía añadiendo modos de suspensión en el Arduino y ciclos de suspensión profunda en el ESP32.
