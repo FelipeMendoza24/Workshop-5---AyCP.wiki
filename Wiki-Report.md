@@ -169,6 +169,8 @@ En este código el ESP32 se configura como maestro I2C en los pines 21 (SDA) y 2
 | LED ánodo (+, a través de 220Ω)| ESP32 GPIO 5                  |
 | LED cátodo (–)               | ESP32 GND                     |
 
+![Screenshot 2025-05-01 at 8 27 27 PM](https://github.com/user-attachments/assets/4ca6959e-bdf7-45ea-918d-8b3a761daacf)
+
 ## Pruebas al diseño:
 Con un cautin, al acercarcelo al sensor de temperatura, se evidencia el cambio de lectura en el sensor y en el computaror como se puede ver en la imagen. Al llegar a -- prende el LED y se puede visualizar el ThingSpeak. Cuando se mueve el cautin la lectura de la temperatura dada por el sensor disminuye apagando el led y mostrando en ThingSpeak los resultados:
 
