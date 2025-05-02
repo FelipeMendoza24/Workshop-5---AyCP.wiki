@@ -7,7 +7,7 @@ En este proyecto, diseñamos e implementamos un controlador de dos capas para la
 ## Materiales y Componentes:
 ### Hardware:
 * Arduino Uno configurado como esclavo I2C (dirección 0x08)
-* Sensor de temperatura TMP36 (o LM35)
+* Sensor de temperatura TMP36 
 * Placa de desarrollo ESP32 configurada como maestro I2C
 * LED estándar + resistencia de 220 Ω conectada al GPIO 5 de ESP32
 * Jumpers
@@ -172,7 +172,24 @@ En este código el ESP32 se configura como maestro I2C en los pines 21 (SDA) y 2
 ![Screenshot 2025-05-01 at 8 27 27 PM](https://github.com/user-attachments/assets/4ca6959e-bdf7-45ea-918d-8b3a761daacf)
 
 ## Pruebas al diseño:
-Con un cautin, al acercarcelo al sensor de temperatura, se evidencia el cambio de lectura en el sensor y en el computaror como se puede ver en la imagen. Al llegar a -- prende el LED y se puede visualizar el ThingSpeak. Cuando se mueve el cautin la lectura de la temperatura dada por el sensor disminuye apagando el led y mostrando en ThingSpeak los resultados:
+En el estado normal (donde no hay alerta), podemos evidenciar unas temperaturas estables y se registras tanto en el IDE de arduino y que se estan enviando correctamente las mediciones a ThingSpeak. A continuación se muestra el montaje sin ninguna fuente de calor que pueda afectar su estado y las mediciones que se estan realizando y enviando.
+
+![WhatsApp Image 2025-05-02 at 11 33 18 AM](https://github.com/user-attachments/assets/2060e95e-a1c7-473c-8ed1-687f956a7f9d)
+
+![image](https://github.com/user-attachments/assets/d8273a7d-56dd-48fd-b56d-a3a4bd2492ea)
+
+Posteriormente se hace la prueba con un cautin, al acercarcelo al sensor de temperatura, se evidencia el cambio de lectura en el sensor y en el computaror como se puede ver en la imagen. Al llegar a 30 grados centigrados prende el LED y se puede visualizar el ThingSpeak. 
+
+![WhatsApp Image 2025-05-02 at 11 43 25 AM](https://github.com/user-attachments/assets/4d27b075-cf98-4f57-adb1-0234d11a457d)
+
+![image](https://github.com/user-attachments/assets/7d9d63ee-b93b-47a7-965b-279926c01795)
+
+Finalmente cuando se mueve el cautin la lectura de la temperatura dada por el sensor disminuye apagando el led y mostrando en ThingSpeak los resultados con su debido retraso de 15 segundos por medición (al recordar que es el intervalo en el cual ThingSpeak puede recibir los datos):
+
+![image](https://github.com/user-attachments/assets/dfff82ef-be9d-40fa-99b5-d2bd9220a56d)
+
+![image](https://github.com/user-attachments/assets/5ae53ee7-4037-4722-a2b2-f5450274c7d7)
+
 
 ## División del trabajo:
 ### Trabajo por miembro de equipo:
